@@ -15,9 +15,36 @@ Every saved item supports **multiple flexible slots** (fields), so you can store
 
 Your data is protected automatically in the background (encrypted on your phone with your app lock password + optional fingerprint).
 
-## How to Get the `.apk` (No Coding Needed)
-1. Upload this extracted `SafeSlot` folder to a private GitHub repository.
-2. Go to **Actions → Build SafeSlot APK → Run workflow**.
-3. Wait ~3 minutes and download `app-debug.apk` to install on your Android phone.
+## Download the app
 
-Or open the `SafeSlot` folder directly in **Android Studio**, wait for Gradle Sync, and click **Build → Build APK(s)**.
+Latest signed APK: [SafeSlot 1.0.0](https://github.com/tejavision/SafeSlot/releases/latest/download/SafeSlot-1.0.0.apk)
+
+Open that link on the phone and install it (Android will ask you to allow installs from this source).
+
+## Build it yourself
+
+Requirements: JDK 17 and the Android SDK with platform 35 and build-tools 35.0.0.
+
+    ./gradlew assembleRelease
+
+Release builds are signed when `keystore.properties` is present in the project root:
+
+    storeFile=signing/safeslot-release.jks
+    storePassword=...
+    keyAlias=safeslot
+    keyPassword=...
+
+That file and the keystore are not in this repository. The signing key is kept separately so updates
+install over an existing copy of the app. Without it, `assembleRelease` still builds, unsigned.
+
+On a low-memory machine add `-Psafeslot.noMinify=true` to skip R8 shrinking and get a faster build.
+
+## Project layout
+
+- `app/src/main/kotlin/com/safeslot/app/MainActivity.kt` - all screens (lock, list, edit, generator, backup)
+- `app/src/main/kotlin/com/safeslot/app/data/SlotStore.kt` - encrypted storage (PBKDF2 + AES-256-GCM)
+- `app/src/main/kotlin/com/safeslot/app/data/SimpleGenerator.kt` - password and PIN generator
+- `app/src/main/kotlin/com/safeslot/app/model/Models.kt` - categories, slots and entries
+- `app/src/main/kotlin/com/safeslot/app/ui/SafeSlotTheme.kt` - light and dark palettes
+
+No internet permission is declared, so the app cannot send anything off the phone.
