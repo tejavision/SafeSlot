@@ -4,7 +4,7 @@
 
 **[Download the latest APK (SafeSlot 1.0.0)](https://github.com/tejavision/SafeSlot/releases/latest/download/SafeSlot-1.0.0.apk)** - open it on an Android phone and install; Android asks once to allow installs from this source. It is a direct download, not a Play Store release.
 
-Screenshots are coming with the next release.
+There are no screenshots here yet. What you get is a lock screen, a searchable list of entries, and an editor with free-form slots, in a light and a dark theme.
 
 ## What Makes It Flexible
 Every saved item supports **multiple flexible slots** (fields), so you can store anything:
