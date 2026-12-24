@@ -1,6 +1,10 @@
-# SafeSlot — Simple Everyday Password Manager
+# SafeSlot - Simple Everyday Password Manager
 
-A clean, friendly, offline Android password manager built for **everyone** — no technical jargon, no ads, no subscriptions.
+**An offline Android password manager for people who do not want to learn a password manager.** Everything is encrypted on the phone with your app lock password or fingerprint, there are no ads, no subscription and no account, and the app declares no internet permission, so it cannot send your data anywhere.
+
+**[Download the latest APK (SafeSlot 1.0.0)](https://github.com/tejavision/SafeSlot/releases/latest/download/SafeSlot-1.0.0.apk)** - open it on an Android phone and install; Android asks once to allow installs from this source. It is a direct download, not a Play Store release.
+
+Screenshots are coming with the next release.
 
 ## What Makes It Flexible
 Every saved item supports **multiple flexible slots** (fields), so you can store anything:
@@ -48,3 +52,7 @@ On a low-memory machine add `-Psafeslot.noMinify=true` to skip R8 shrinking and 
 - `app/src/main/kotlin/com/safeslot/app/ui/SafeSlotTheme.kt` - light and dark palettes
 
 No internet permission is declared, so the app cannot send anything off the phone.
+
+## Feedback
+
+Found a bug, or a field type that is missing from the slots? [Open an issue](https://github.com/tejavision/SafeSlot/issues/new) and say what phone and Android version you are on.
